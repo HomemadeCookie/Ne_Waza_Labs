@@ -1,0 +1,182 @@
+[
+  {
+    "match": [
+      "founded",
+      "founding",
+      "what year",
+      "when was"
+    ],
+    "reply": "Harbor & Hearth opened in 2014.",
+    "fallback": false,
+    "timing": [
+      {
+        "word": "Harbor",
+        "start_ms": 0,
+        "end_ms": 320
+      },
+      {
+        "word": "Hearth",
+        "start_ms": 370,
+        "end_ms": 530
+      },
+      {
+        "word": "opened",
+        "start_ms": 580,
+        "end_ms": 1060
+      },
+      {
+        "word": "in",
+        "start_ms": 1110,
+        "end_ms": 1270
+      },
+      {
+        "word": "2014",
+        "start_ms": 1320,
+        "end_ms": 1480
+      }
+    ]
+  },
+  {
+    "match": [
+      "hours",
+      "what time",
+      "closing time"
+    ],
+    "reply": "The cafe is open Wednesday through Sunday, 8am to 3pm.",
+    "fallback": false,
+    "timing": [
+      {
+        "word": "The",
+        "start_ms": 0,
+        "end_ms": 160
+      },
+      {
+        "word": "cafe",
+        "start_ms": 210,
+        "end_ms": 370
+      },
+      {
+        "word": "is",
+        "start_ms": 420,
+        "end_ms": 580
+      },
+      {
+        "word": "open",
+        "start_ms": 630,
+        "end_ms": 950
+      },
+      {
+        "word": "Wednesday",
+        "start_ms": 1000,
+        "end_ms": 1480
+      },
+      {
+        "word": "through",
+        "start_ms": 1530,
+        "end_ms": 1690
+      },
+      {
+        "word": "Sunday",
+        "start_ms": 1740,
+        "end_ms": 2060
+      },
+      {
+        "word": "8am",
+        "start_ms": 2200,
+        "end_ms": 2360
+      },
+      {
+        "word": "to",
+        "start_ms": 2410,
+        "end_ms": 2570
+      },
+      {
+        "word": "3pm",
+        "start_ms": 2620,
+        "end_ms": 2780
+      }
+    ]
+  },
+  {
+    "match": [
+      "wholesale",
+      "price",
+      "password",
+      "unknown"
+    ],
+    "reply": "I don't have that published detail. Please email our host desk at host@harborandhearth.example.",
+    "fallback": true,
+    "timing": [
+      {
+        "word": "I",
+        "start_ms": 0,
+        "end_ms": 160
+      },
+      {
+        "word": "don't",
+        "start_ms": 210,
+        "end_ms": 370
+      },
+      {
+        "word": "have",
+        "start_ms": 420,
+        "end_ms": 580
+      },
+      {
+        "word": "that",
+        "start_ms": 630,
+        "end_ms": 790
+      },
+      {
+        "word": "published",
+        "start_ms": 840,
+        "end_ms": 1320
+      },
+      {
+        "word": "detail",
+        "start_ms": 1370,
+        "end_ms": 1690
+      },
+      {
+        "word": "Please",
+        "start_ms": 1910,
+        "end_ms": 2070
+      },
+      {
+        "word": "email",
+        "start_ms": 2120,
+        "end_ms": 2440
+      },
+      {
+        "word": "our",
+        "start_ms": 2490,
+        "end_ms": 2650
+      },
+      {
+        "word": "host",
+        "start_ms": 2700,
+        "end_ms": 2860
+      },
+      {
+        "word": "desk",
+        "start_ms": 2910,
+        "end_ms": 3070
+      },
+      {
+        "word": "at",
+        "start_ms": 3120,
+        "end_ms": 3280
+      },
+      {
+        "word": "host",
+        "start_ms": 3330,
+        "end_ms": 3490
+      },
+      {
+        "word": "harborandhearth.example",
+        "start_ms": 3540,
+        "end_ms": 4660
+      }
+    ]
+  }
+]

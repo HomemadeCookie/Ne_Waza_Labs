@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+backend/data/
+backend/models/
+*.db
+*.db-wal
+*.db-shm
+*.zip
+*.pem
+.mypy_cache/

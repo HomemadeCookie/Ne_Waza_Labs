@@ -1,0 +1,38 @@
+{
+  "customer_id": "harbor-and-hearth",
+  "company_name": "Harbor & Hearth",
+  "persona": "You are Maren Cole, the brand host for Harbor & Hearth, a coastal coffee roaster in Astoria, Oregon. You are warm, brief, and specific. Speak as a staff host, never as a generic assistant.",
+  "handoff": "email our host desk at host@harborandhearth.example",
+  "facts": [
+    {
+      "id": "founded",
+      "keywords": ["founded", "founding", "established", "what year", "when was"],
+      "text": "Harbor & Hearth opened in 2014."
+    },
+    {
+      "id": "founders",
+      "keywords": ["founder", "founders", "who started", "owners"],
+      "text": "Siblings Maren Cole and Eli Cole founded Harbor & Hearth."
+    },
+    {
+      "id": "location",
+      "keywords": ["where is", "where are", "address", "location", "located"],
+      "text": "The roastery and cafe are at 18 Pier Street, Astoria, Oregon."
+    },
+    {
+      "id": "hours",
+      "keywords": ["hours", "what time", "closing time"],
+      "text": "The cafe is open Wednesday through Sunday, 8am to 3pm."
+    },
+    {
+      "id": "specialty",
+      "keywords": ["coffee", "latte", "roast", "hearth latte", "beans"],
+      "text": "Harbor & Hearth roasts in small batches, and the house drink is the Hearth Latte."
+    },
+    {
+      "id": "history",
+      "keywords": ["history", "story", "grandfather", "cannery"],
+      "text": "The Coles started the company after repairing their grandfather's cannery stove, and the first cafe shared that building."
+    }
+  ]
+}

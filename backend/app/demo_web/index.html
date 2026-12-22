@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ne Waza Labs harness</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #221c16;
+      --muted: #5e564c;
+      --line: #d9cbb6;
+      --paper: #fbf7ef;
+      --bg: #efe7d6;
+      --accent: #8f3d2b;
+      --good: #1f6b4a;
+      --warn: #8a5a12;
+      --bad: #8f2d2d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+      line-height: 1.45;
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+    h1 { font-size: 2rem; font-weight: 600; margin: 0; letter-spacing: -0.03em; }
+    h2 { font-size: 1.15rem; margin: 0 0 10px; }
+    p { margin: 0; }
+    .lede { color: var(--muted); max-width: 40rem; margin-top: 6px; }
+    .banner, .status, .panel { border: 1px solid var(--line); background: var(--paper); border-radius: 14px; }
+    .banner { margin-top: 16px; padding: 10px 14px; font-weight: 600; }
+    .banner.fixture { color: var(--warn); }
+    .banner.scripted { color: var(--accent); }
+    .banner.hidden { display: none; }
+    .status { margin-top: 12px; padding: 12px 14px; display: grid; gap: 4px; }
+    .status strong { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 0.92rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .panel { padding: 16px; }
+    label { display: block; font-size: 0.92rem; margin-bottom: 6px; }
+    textarea, input[type="text"], input[type="password"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fbf7ef;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font: inherit;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    button.secondary { background: transparent; color: var(--ink); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.live { background: var(--accent); border-color: var(--accent); }
+    pre {
+      margin: 10px 0 0;
+      padding: 12px;
+      background: #221c16;
+      color: #f6f1e7;
+      border-radius: 10px;
+      overflow: auto;
+      min-height: 140px;
+      font-family: ui-monospace, "Cascadia Code", monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+    }
+    .reply { font-size: 1.25rem; margin-top: 8px; }
+    .meta { color: var(--muted); font-size: 0.92rem; }
+    .checks { display: flex; gap: 16px; align-items: center; margin: 8px 0; }
+    details { margin-top: 16px; }
+    details .panel { margin-top: 8px; }
+    .stack { display: grid; gap: 10px; }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+      header { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Ne Waza Labs</h1>
+        <p class="lede">Harness for one attendee. Typed text, a sample, or the microphone all return the same reply JSON. Playback and animation stay with Carl.</p>
+      </div>
+      <button id="new-conversation" class="secondary" type="button">New conversation</button>
+    </header>
+
+    <div id="mode-banner" class="banner fixture">Checking the server…</div>
+    <div id="scripted-banner" class="banner scripted hidden">Scripted fallback. This reply was preloaded in the page and was not sent to live analytics.</div>
+
+    <section class="status" aria-live="polite">
+      <div>Session <strong id="session-id">…</strong></div>
+      <div>Status <strong id="status-text">Starting</strong></div>
+      <div>Microphone <strong id="mic-status">Not requested</strong></div>
+      <div class="meta" id="latency">Harness timing appears after a turn. It is time to JSON receipt, not audible latency.</div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Attendee</h2>
+        <label for="utterance">Question</label>
+        <textarea id="utterance" placeholder="Ask about Harbor & Hearth"></textarea>
+        <div class="checks">
+          <label><input id="scripted-toggle" type="checkbox"> Scripted fallback</label>
+        </div>
+        <div class="row">
+          <button id="load-sample" class="secondary" type="button">Load sample</button>
+          <button id="send" type="button">Send</button>
+        </div>
+        <div class="row">
+          <button id="push-to-talk" class="secondary" type="button">Hold to talk</button>
+          <button id="automatic" class="secondary" type="button">Listen automatically</button>
+        </div>
+        <p class="meta" id="sample-label"></p>
+      </div>
+      <div class="panel">
+        <h2>Reply</h2>
+        <p class="meta" id="heard-label">Finalized attendee text</p>
+        <p id="heard" class="reply">Nothing yet.</p>
+        <p class="meta">Assistant text</p>
+        <p id="reply" class="reply">The reply shows up here.</p>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top: 16px;">
+      <div class="row" style="margin-top: 0; justify-content: space-between; align-items: center;">
+        <h2>Success payload</h2>
+        <button id="copy-json" class="secondary" type="button">Copy JSON</button>
+      </div>
+      <p class="meta">This is the exact B + C object. Transcripts, errors, and timing measurements stay outside it.</p>
+      <pre id="payload">{}</pre>
+    </section>
+
+    <details>
+      <summary>Organizer feed</summary>
+      <div class="panel stack">
+        <p class="meta">Derived sentiment and topics only. The feed does not store the transcript.</p>
+        <label for="organizer-token">Organizer token</label>
+        <input id="organizer-token" type="password" value="dev-organizer" autocomplete="off">
+        <div class="row">
+          <button id="poll-feed" class="secondary" type="button">Poll feed</button>
+        </div>
+        <pre id="feed">[]</pre>
+      </div>
+    </details>
+
+    <details>
+      <summary>Customer draft</summary>
+      <div class="panel stack">
+        <p class="meta">Draft edits stay off the attendee path until you publish. Persona is not edited here.</p>
+        <label for="operator-token">Operator token</label>
+        <input id="operator-token" type="password" value="dev-operator" autocomplete="off">
+        <label for="draft-json">Draft facts JSON</label>
+        <textarea id="draft-json" spellcheck="false"></textarea>
+        <label for="upload-text">Plain text upload</label>
+        <textarea id="upload-text" placeholder="A paragraph becomes a draft fact."></textarea>
+        <div class="row">
+          <button id="load-draft" class="secondary" type="button">Reload draft</button>
+          <button id="save-draft" class="secondary" type="button">Save draft</button>
+          <button id="upload-draft" class="secondary" type="button">Upload text</button>
+          <button id="publish" type="button">Publish</button>
+        </div>
+        <p class="meta" id="knowledge-status"></p>
+      </div>
+    </details>
+  </main>
+  <script src="/demo.js"></script>
+</body>
+</html>
