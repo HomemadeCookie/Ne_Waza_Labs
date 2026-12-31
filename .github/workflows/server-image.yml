@@ -1,0 +1,41 @@
+name: Server image
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Start the app the way the server does
+        run: |
+          docker network create demos
+          ./scripts/make-server-env.sh > /dev/null
+          docker compose up -d --build --wait
+
+      - name: Check that the speech model loaded
+        run: curl -fsS http://127.0.0.1:8100/health | jq -e '.stt_ready'
+
+      - name: Run the tests, voice included, with the image's speech model
+        run: |
+          docker compose cp ne-waza:/srv/ne-waza/models backend/models
+          rm backend/.env
+          cd backend
+          pip install -q -e '.[dev]'
+          pytest -q -rs | tee /tmp/pytest.log
+          ! grep -q skipped /tmp/pytest.log
+
+      - name: Show the app's log if something failed
+        if: failure()
+        run: docker compose logs --tail 100
