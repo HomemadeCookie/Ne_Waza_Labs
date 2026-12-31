@@ -1,0 +1,36 @@
+# Runs Ne Waza Labs on a server it shares with other apps. See docs/deploy.md.
+name: ne-waza
+
+services:
+  ne-waza:
+    build: ./backend
+    image: ne-waza-labs
+    restart: unless-stopped
+    env_file: backend/.env
+    environment:
+      DATABASE_PATH: /data/ne_waza.db
+    ports:
+      # Reachable from the server itself only, for checks. Visitors come through the HTTPS proxy.
+      - "127.0.0.1:8100:8000"
+    volumes:
+      - data:/data
+    networks:
+      - shared
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  data:
+
+networks:
+  # Created by Nightfall's setup, which also runs the HTTPS proxy and Ollama on it.
+  shared:
+    name: demos
+    external: true

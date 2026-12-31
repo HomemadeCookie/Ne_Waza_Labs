@@ -1,0 +1,6 @@
+*
+!pyproject.toml
+!app
+!demo
+**/__pycache__
+**/*.pyc

@@ -105,6 +105,10 @@ A free-tier OpenAI-compatible host works the same way. Set `LLM_BASE_URL`, `LLM_
 
 The live adapter was not called against a running model here. Ollama was installed but not running, and no local model was present. HTTP 429 from a hosted provider is mapped to `provider_quota` and covered by a test with a fake response.
 
+## Server
+
+[docs/deploy.md](docs/deploy.md) has the steps for a shared demo server with Docker and HTTPS.
+
 ## Tests
 
 ```bash
